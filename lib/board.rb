@@ -38,6 +38,9 @@ class Board
     puts '   a  b  c  d  e  f  g  h'
   end
 
+  # serves for regular moves, takes input in the form of coordinates of starting square (which needs to contain a piece
+  # belonging to the active player) and the ending square (which needs to be legally reachable by the chosen piece)
+  # if a legal move is made, runs #update_status
   def take_turn(start_square, end_square)
     active_piece = @board[hash(start_square)]
     if active_piece.nil? || active_piece.color != @active_player
@@ -49,15 +52,7 @@ class Board
       return
     end
     if move_piece(start_square, end_square)
-      @active_player = @active_player == :w ? :b : :w
-      @en_passant = if active_piece.type == :p && (start_square[0] - end_square[0]).abs == 2
-                      [(start_square[0] + end_square[0]) / 2, start_square[1]]
-                    else
-                      nil
-                    end
-      @half_moves += 1
-      @turn += 1 if @active_player == :w
-      active_piece.move(end_square)
+      update_status(start_square, end_square, active_piece)
     else
       puts 'Invalid move, your king cannot be in check after your turn.'
     end
@@ -106,6 +101,18 @@ class Board
         index += n
       end
     end
+  end
+
+  def update_status(start_square, end_square, active_piece)
+    @active_player = @active_player == :w ? :b : :w
+    @en_passant = if active_piece.type == :p && (start_square[0] - end_square[0]).abs == 2
+                    [(start_square[0] + end_square[0]) / 2, start_square[1]]
+                  else
+                    nil
+                  end
+    @half_moves += 1
+    @turn += 1 if @active_player == :w
+    active_piece.move(end_square)
   end
 
   def find_threats(piece, player)

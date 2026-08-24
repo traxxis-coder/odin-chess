@@ -7,7 +7,7 @@ describe Piece do
         subject(:white_knight) { described_class.new('N', 62) }
 
         it 'creates a piece of the correct color' do
-          expect(white_knight.color).to eq :white
+          expect(white_knight.color).to eq :w
         end
 
         it 'creates a piece of the correct type' do
@@ -30,7 +30,7 @@ describe Piece do
         subject(:black_rook) { described_class.new('r', 0) }
 
         it 'correctly recognises a black piece' do
-          expect(black_rook.color).to eq :black
+          expect(black_rook.color).to eq :b
         end
 
         it 'correctly sets it move set' do
